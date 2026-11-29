@@ -9,6 +9,9 @@ Plan SC: 엑셀 업로드 후 30초 내 대시보드 표시
 Plan SC: 한국어 UI 전체 적용
 """
 
+import io
+from pathlib import Path
+
 import streamlit as st
 import pandas as pd
 
@@ -403,6 +406,28 @@ def show_upload_page(lang: str):
         type=["xlsx", "xls", "csv"],
         help=t("upload_hint", lang),
     )
+
+    # ── Demo: fictional sample data (no real employee data) ────────────────
+    sample_dir = Path(__file__).parent / "sample_data"
+    samples = {
+        "English headers": "1_HR_employees_EN.xlsx",
+        "한국어 헤더": "1_HR_employees_KO.xlsx",
+    }
+    if uploaded is None and sample_dir.exists():
+        c1, c2 = st.columns([3, 2])
+        with c1:
+            st.info("🧪 No file? Try the dashboard with **fictional** sample data (140 employees).")
+        with c2:
+            choice = st.selectbox("Sample file", list(samples), label_visibility="collapsed")
+            if st.button("▶ Load sample data", use_container_width=True):
+                st.session_state["sample_choice"] = choice
+        if "sample_choice" in st.session_state:
+            fname = samples[st.session_state["sample_choice"]]
+            uploaded = io.BytesIO((sample_dir / fname).read_bytes())
+            uploaded.name = fname
+            uploaded.size = len(uploaded.getvalue())
+    elif uploaded is not None:
+        st.session_state.pop("sample_choice", None)
 
     if uploaded is None:
         return
