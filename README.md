@@ -1,5 +1,7 @@
 # HR Excel Statistics Dashboard
 
+> 🌐 **Live demo:** https://hr-stats-dashboard.vercel.app — click *sample data* to try it with fictional data (no real company data).
+
 A multilingual HR analytics dashboard built with Python & Streamlit.  
 Upload your employee Excel or CSV file and get instant interactive charts, KPIs, and exportable reports — no database or server required.
 
