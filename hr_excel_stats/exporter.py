@@ -863,6 +863,8 @@ def _load_korean_font() -> Optional[str]:
     """Windows/Mac/Linux 시스템에서 한국어 지원 폰트 경로 반환."""
     import os
     candidates = [
+        # Bundled NanumGothic (OFL) — works on any OS and in the browser demo
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "NanumGothic-Regular.ttf"),
         r"C:\Windows\Fonts\malgun.ttf",           # Windows Malgun Gothic
         r"C:\Windows\Fonts\malgunbd.ttf",
         "/System/Library/Fonts/AppleSDGothicNeo-Regular.ttc",  # macOS

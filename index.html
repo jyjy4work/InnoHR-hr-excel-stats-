@@ -25,6 +25,7 @@
     for (const f of ["app.py", "analytics.py", "charts.py", "config.py", "exporter.py", "i18n.py", "parser.py"]) {
       files[f] = { url: src + f };
     }
+    files["fonts/NanumGothic-Regular.ttf"] = { url: src + "fonts/NanumGothic-Regular.ttf" };
     for (const f of ["1_HR_employees_EN.xlsx", "1_HR_employees_KO.xlsx"]) {
       files["sample_data/" + f] = { url: src + "sample_data/" + f };
     }

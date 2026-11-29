@@ -57,3 +57,5 @@ desktop.ini
 hr_report_*.html
 hr_report_*.pdf
 hr_report_*.png
+.vercel
+.env*
