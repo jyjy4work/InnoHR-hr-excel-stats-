@@ -44,14 +44,14 @@ tests/
 python --version
 
 # 패키지 설치
-cd C:\Users\j.park\Downloads\InnoHR\hr_excel_stats
+cd path/to/InnoHR-hr-excel-stats-/hr_excel_stats
 pip install -r requirements.txt
 pip install pytest
 ```
 
 ### 테스트 실행
 ```bash
-cd C:\Users\j.park\Downloads\InnoHR
+cd path/to/InnoHR-hr-excel-stats-
 pytest tests/ -v
 ```
 
